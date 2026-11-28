@@ -1,0 +1,366 @@
+/* =============================================================
+   RoccoVision 3D — Design DNA "Mediterrani"
+   Catalan poster modernism.
+
+   Flat colour, zero gradients, zero rounded corners, zero
+   glassmorphism. Hierarchy comes from scale, weight and hard
+   colour blocking — the way a printed poster does it.
+
+   The one curve in the system is the circular "plate" the globe
+   sits in. It is a motif, not a default.
+   ============================================================= */
+
+:root {
+  /* --- Flat poster palette --- */
+  --blau: #0b4f9e;       /* Mediterranean blue, the dominant field */
+  --blau-nit: #07295a;   /* deep blue, for weight */
+  --blau-cel: #2f81d4;   /* sky, used sparingly */
+  --os: #f2ebdc;         /* bone paper */
+  --os-2: #e3d8c0;       /* bone, shaded */
+  --vermell: #d8402f;    /* signal red — stamps, alerts, the accent that shouts */
+  --groc: #f2a71b;       /* sun ochre — data, highlights */
+  --mar: #0e6b6b;        /* sea green — secondary */
+  --tinta: #14110d;      /* ink */
+
+  /* Semantic */
+  --bg: var(--os);
+  --fg: var(--tinta);
+  --rule: var(--tinta);
+
+  /* --- Geometry: everything is square --- */
+  --rule-thin: 2px;
+  --rule-med: 4px;
+  --rule-thick: 8px;
+  --gutter: 20px;
+  --maxw: 1240px;
+
+  /* --- Type --- */
+  --font-poster: var(--font-display), Impact, sans-serif;
+  --font-text: var(--font-body), system-ui, sans-serif;
+  --font-tag: var(--font-label), 'Arial Narrow', sans-serif;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-text);
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+body {
+  min-height: 100dvh;
+}
+
+/* --- Poster headline --- */
+
+.poster {
+  font-family: var(--font-poster);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  margin: 0;
+  /* Anton is drawn tight; optical alignment needs a nudge off the grid. */
+  margin-left: -0.04em;
+}
+
+/* --- Tag / label / telemetry --- */
+
+.tag {
+  font-family: var(--font-tag);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.num {
+  font-family: var(--font-tag);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+/* --- Links: a wipe, not a fade --- */
+
+a {
+  color: inherit;
+  text-decoration: none;
+  background-image: linear-gradient(var(--vermell), var(--vermell));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% var(--rule-thin);
+  padding-bottom: 1px;
+  transition: background-size 180ms var(--ease), color 180ms var(--ease);
+}
+
+a:hover,
+a:focus-visible {
+  background-size: 100% 100%;
+  color: var(--os);
+}
+
+:focus-visible {
+  outline: var(--rule-med) solid var(--vermell);
+  outline-offset: 2px;
+}
+
+/* --- Buttons: colour inversion, never a scale-up --- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-tag);
+  font-weight: 700;
+  font-size: 17px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 15px 28px;
+  border: var(--rule-med) solid var(--tinta);
+  border-radius: 0;
+  background: transparent;
+  color: var(--tinta);
+  cursor: pointer;
+  transition: background-color 140ms var(--ease), color 140ms var(--ease);
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background: var(--tinta);
+  color: var(--os);
+}
+
+.btn-loud {
+  background: var(--vermell);
+  border-color: var(--vermell);
+  color: var(--os);
+}
+
+.btn-loud:hover,
+.btn-loud:focus-visible {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: var(--os);
+}
+
+/* On a blue field the ink border disappears; flip to bone. */
+.on-blue .btn {
+  border-color: var(--os);
+  color: var(--os);
+}
+
+.on-blue .btn:hover,
+.on-blue .btn:focus-visible {
+  background: var(--os);
+  color: var(--blau);
+}
+
+.on-blue .btn-loud {
+  background: var(--vermell);
+  border-color: var(--vermell);
+  color: var(--os);
+}
+
+.on-blue .btn-loud:hover,
+.on-blue .btn-loud:focus-visible {
+  background: var(--groc);
+  border-color: var(--groc);
+  color: var(--tinta);
+}
+
+.on-blue a {
+  background-image: linear-gradient(var(--groc), var(--groc));
+}
+
+.on-blue a:hover,
+.on-blue a:focus-visible {
+  color: var(--tinta);
+}
+
+/* --- Rules and blocks --- */
+
+.rule {
+  border: 0;
+  border-top: var(--rule-thick) solid var(--tinta);
+  margin: 0;
+}
+
+.block {
+  border: var(--rule-med) solid var(--tinta);
+  border-radius: 0;
+  background: var(--os);
+}
+
+/* A stamped mark, rotated off-axis like a real one. */
+.stamp {
+  display: inline-block;
+  font-family: var(--font-tag);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--vermell);
+  border: var(--rule-med) solid var(--vermell);
+  padding: 6px 14px;
+  transform: rotate(-4deg);
+}
+
+/* --- The one curve in the system --- */
+
+.plate {
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+  background: var(--blau-nit);
+}
+
+/* --- Paper grain. Flat colour, but not plastic. --- */
+
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* --- Utilities --- */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -70px;
+  z-index: 999;
+  padding: 14px 20px;
+  background: var(--vermell);
+  color: var(--os);
+  font-family: var(--font-tag);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  border: var(--rule-med) solid var(--tinta);
+  transition: top 160ms var(--ease);
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* --- Reduced motion --- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* --- MapLibre attribution, restyled to the system --- */
+
+.maplibregl-ctrl-attrib {
+  background: var(--os) !important;
+  color: var(--tinta) !important;
+  font-family: var(--font-tag) !important;
+  font-size: 11px !important;
+  letter-spacing: 0.06em !important;
+  border-radius: 0 !important;
+  border: 2px solid var(--tinta) !important;
+}
+
+.maplibregl-ctrl-attrib a {
+  color: var(--tinta) !important;
+  background: none !important;
+}
+
+.maplibregl-ctrl-bottom-left,
+.maplibregl-ctrl-logo {
+  display: none !important;
+}
+
+/* --- Native range input, squared off --- */
+
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 10px;
+  background: var(--blau-nit);
+  border: 2px solid var(--os);
+  cursor: pointer;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 8px;
+  height: 22px;
+  background: var(--groc);
+  border: 2px solid var(--tinta);
+  border-radius: 0;
+}
+
+input[type='range']::-moz-range-thumb {
+  width: 8px;
+  height: 22px;
+  background: var(--groc);
+  border: 2px solid var(--tinta);
+  border-radius: 0;
+}
+
+/* --- Sound prompt --- */
+
+/*
+ * The offer to unmute. Rises rather than fades in: a fade reads as a modal
+ * appearing, a rise reads as something being handed to you. Both keyframes
+ * are disabled by the global prefers-reduced-motion rule above.
+ */
+@keyframes prompt-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* A level meter, not a speaker glyph — it shows what the control governs. */
+@keyframes prompt-bar {
+  from {
+    transform: scaleY(0.35);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}

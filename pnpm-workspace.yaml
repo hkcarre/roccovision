@@ -1,0 +1,12 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+# pnpm 11 refuses to install, with exit 1 and ERR_PNPM_IGNORED_BUILDS, until
+# every dependency that wants to run a build script is explicitly allowed or
+# denied. esbuild's postinstall downloads the prebuilt binary for the host
+# platform, and vitest needs it to transform TypeScript, so it has to be true.
+# This key previously held the literal placeholder "set this to true or false",
+# which is neither, so installs failed locally and CI failed at the install
+# step before running a single test.
+allowBuilds:
+  esbuild: true

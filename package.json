@@ -1,0 +1,47 @@
+{
+  "name": "roccovision-3d",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RoccoVision 3D - One Small Dog. One Giant World.",
+  "license": "MIT",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=20.9.0",
+    "pnpm": ">=9"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @roccovision/web dev",
+    "build": "pnpm --filter @roccovision/web build",
+    "start": "pnpm --filter @roccovision/web start",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "lint": "pnpm --filter @roccovision/web lint",
+    "pipeline:inspect": "node pipelines/inspect/inspect.mjs",
+    "pipeline:narration": "node pipelines/narration/synthesize.mjs",
+    "pipeline:render": "node pipelines/render/capture.mjs && node pipelines/render/encode.mjs",
+    "pipeline:validate": "node pipelines/validate/validate.mjs output/video/roccovision-vertical.mp4 && node pipelines/validate/validate.mjs output/video/roccovision-horizontal.mp4",
+    "verify:assets": "node scripts/verify-assets.mjs",
+    "placeholder": "node pipelines/placeholder/make-placeholder.mjs",
+    "demo": "node scripts/demo.mjs",
+    "mirror": "node scripts/public-mirror.mjs",
+    "setup": "node scripts/setup.mjs",
+    "test:perf": "node tests/performance/measure.mjs",
+    "test:visual": "node tests/visual/capture-matrix.mjs",
+    "pipeline:subtitles": "node pipelines/narration/subtitles.mjs",
+    "pipeline:capture": "node pipelines/render/capture.mjs",
+    "pipeline:encode": "node pipelines/render/encode.mjs",
+    "pipeline:score": "node pipelines/narration/score.mjs",
+    "pipeline:mix": "node pipelines/narration/mix.mjs",
+    "pipeline:voice": "node pipelines/narration/google-tts.mjs",
+    "pipeline:voice:local": "node pipelines/narration/synthesize.mjs",
+    "pipeline:encode:all": "node pipelines/render/encode.mjs && node pipelines/render/encode.mjs --frames=output/frames/horizontal --name=roccovision-horizontal"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.49.1",
+    "esbuild": "0.24.2",
+    "playwright": "1.49.1",
+    "typescript": "5.7.3",
+    "vitest": "2.1.8"
+  }
+}

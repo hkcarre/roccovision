@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "verifiedOn": "2026-11-25",
+  "note": "Only technologies and data sources actually used in this build are listed. Licence names were recorded from each project's own repository or site at the verification date; they are not legal advice and should be re-checked before commercial use.",
+  "entries": [
+    {
+      "id": "nextjs",
+      "name": "Next.js",
+      "category": "framework",
+      "url": "https://github.com/vercel/next.js",
+      "version": "15.5.29",
+      "license": "MIT",
+      "usage": "Application framework, App Router, static export of the website.",
+      "attributionRequired": false
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "category": "framework",
+      "url": "https://github.com/facebook/react",
+      "version": "19.3.1",
+      "license": "MIT",
+      "usage": "UI runtime for the interactive experience.",
+      "attributionRequired": false
+    },
+    {
+      "id": "three",
+      "name": "three.js",
+      "category": "3d",
+      "url": "https://github.com/mrdoob/three.js",
+      "version": "0.172.0",
+      "license": "MIT",
+      "usage": "WebGL globe, atmosphere shader, starfield, particle effects and the reveal scene.",
+      "attributionRequired": false
+    },
+    {
+      "id": "r3f",
+      "name": "React Three Fiber",
+      "category": "3d",
+      "url": "https://github.com/pmndrs/react-three-fiber",
+      "version": "9.8.2",
+      "license": "MIT",
+      "usage": "React renderer for three.js; drives the globe scene graph and render loop.",
+      "attributionRequired": false
+    },
+    {
+      "id": "drei",
+      "name": "drei",
+      "category": "3d",
+      "url": "https://github.com/pmndrs/drei",
+      "version": "10.7.9",
+      "license": "MIT",
+      "usage": "Helper components for the three.js scene (texture loading, html overlays).",
+      "attributionRequired": false
+    },
+    {
+      "id": "maplibre",
+      "name": "MapLibre GL JS",
+      "category": "geospatial",
+      "url": "https://github.com/maplibre/maplibre-gl-js",
+      "version": "5.24.1",
+      "license": "BSD-3-Clause",
+      "usage": "Street-level vector map of the Badalona approach, including 3D building extrusions.",
+      "attributionRequired": true,
+      "attributionText": "MapLibre"
+    },
+    {
+      "id": "openfreemap",
+      "name": "OpenFreeMap",
+      "category": "map-tiles",
+      "url": "https://github.com/hyperknot/openfreemap",
+      "version": "public instance, liberty style",
+      "styleUrl": "https://tiles.openfreemap.org/styles/liberty",
+      "license": "BSD-2-Clause (software). Tiles are built from OpenStreetMap data, which is ODbL 1.0.",
+      "usage": "Keyless vector basemap tiles for the neighbourhood scene.",
+      "attributionRequired": true,
+      "attributionText": "(c) OpenFreeMap (c) OpenMapTiles Data from OpenStreetMap",
+      "notes": "Public instance requires no API key and states no request limits. It is a best-effort service with no published SLA; the site degrades to a static fallback if tiles fail to load."
+    },
+    {
+      "id": "openstreetmap",
+      "name": "OpenStreetMap",
+      "category": "data",
+      "url": "https://www.openstreetmap.org/copyright",
+      "version": "live",
+      "license": "ODbL 1.0",
+      "usage": "Underlying street, coastline and building geometry for the Badalona scene.",
+      "attributionRequired": true,
+      "attributionText": "Data from OpenStreetMap contributors"
+    },
+    {
+      "id": "openmaptiles",
+      "name": "OpenMapTiles schema",
+      "category": "data",
+      "url": "https://github.com/openmaptiles/openmaptiles",
+      "version": "3.x schema",
+      "license": "BSD-3-Clause (schema); tiles produced by OpenFreeMap",
+      "usage": "Vector tile schema used by the liberty style.",
+      "attributionRequired": true,
+      "attributionText": "(c) OpenMapTiles"
+    },
+    {
+      "id": "blue-marble",
+      "name": "NASA Blue Marble / Black Marble imagery",
+      "category": "imagery",
+      "url": "https://visibleearth.nasa.gov/collection/1484/blue-marble",
+      "version": "Retrieved via the three-globe example asset mirror on jsDelivr",
+      "license": "Public domain (NASA imagery policy)",
+      "usage": "Day surface texture, night-lights texture and topography bump map on the 3D globe.",
+      "attributionRequired": false,
+      "attributionText": "Imagery courtesy NASA Earth Observatory",
+      "notes": "NASA imagery is generally free to use. The files were mirrored through the three-globe (MIT) example assets because the NASA host was unreachable from the build machine; provenance is NASA Visible Earth."
+    },
+    {
+      "id": "ffmpeg",
+      "name": "FFmpeg",
+      "category": "pipeline",
+      "url": "https://github.com/FFmpeg/FFmpeg",
+      "version": "N-118321-g4c96d6bf75",
+      "license": "LGPL-2.1-or-later / GPL-2.0-or-later depending on build",
+      "usage": "Source inspection, frame extraction, score synthesis, subtitle burn-in and final MP4 encoding.",
+      "attributionRequired": false,
+      "notes": "Used as an external command-line tool. Not linked into the distributed application."
+    },
+    {
+      "id": "playwright",
+      "name": "Playwright",
+      "category": "pipeline",
+      "url": "https://github.com/microsoft/playwright",
+      "version": "1.49.1",
+      "license": "Apache-2.0",
+      "usage": "Deterministic headless capture of the 3D descent frames, and end-to-end browser tests.",
+      "attributionRequired": false
+    },
+    {
+      "id": "vitest",
+      "name": "Vitest",
+      "category": "testing",
+      "url": "https://github.com/vitest-dev/vitest",
+      "version": "2.1.8",
+      "license": "MIT",
+      "usage": "Unit tests for the timeline, geospatial maths, observation schema and credits registry.",
+      "attributionRequired": false
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "category": "tooling",
+      "url": "https://github.com/microsoft/TypeScript",
+      "version": "5.7.3",
+      "license": "Apache-2.0",
+      "usage": "Type system across the monorepo.",
+      "attributionRequired": false
+    },
+    {
+      "id": "sapi-tts",
+      "name": "Microsoft Speech API (SAPI 5) - voice 'Hazel Desktop'",
+      "category": "audio",
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/system.speech.synthesis",
+      "version": "Shipped with Windows 11",
+      "license": "Licensed as part of Windows; voices are a component of the operating system.",
+      "usage": "Fallback narration voice, synthesised locally on the build machine at zero marginal cost and with no account. Not used in the shipped render since 2026-11-24.",
+      "attributionRequired": false,
+      "notes": "Chosen over Piper because it required no model download and no separate voice-model licence review. The generated WAV is an output of a locally licensed OS component. This was the shipped voice through 2026-11-23 and remains the no-credentials fallback: pipelines/narration/synthesize.mjs regenerates it in one command, after which a re-mix and re-encode are enough - no frames need re-capturing. For wide commercial distribution, re-check the Windows licence terms or swap in a Piper voice with an explicit permissive licence."
+    },
+    {
+      "id": "score",
+      "name": "RoccoVision original score",
+      "category": "audio",
+      "url": "pipelines/narration/score.mjs",
+      "version": "2.0.0",
+      "license": "Original work, created for this project (MIT with the repository)",
+      "usage": "\"Rocco's Theme\": original composition in E Phrygian over an Andalusian cadence (Am-G-F-E), 27 bars at 120 BPM. Shipped arrangement (--style=gothic) is a harpsichord ostinato, timpani, brass stabs, formant-synthesised choir and snapped fingers; the earlier arrangement (--style=flamenco) is plucked nylon strings, palmas and shaker. Written in the kooky-gothic idiom; nothing is quoted from any existing work.",
+      "attributionRequired": false,
+      "notes": "Synthesised sample by sample in JavaScript: Karplus-Strong physical modelling for the plucked strings, subtractive synthesis for the bass and pad, shaped noise for the percussion. Nothing is sampled and no recording is used, so there is no music licence to clear anywhere in this project. Replaces a v1 bed of FFmpeg sine drones, which could make texture but not music. Delivered to the website in two codecs - AAC in .m4a for Safari and iOS, Opus in WebM for everything else - because AAC is patent-encumbered and absent from open-source Chromium builds, where a lone .m4a plays nothing at all."
+    },
+    {
+      "id": "rocco-footage",
+      "name": "Original Rocco footage and photographs",
+      "category": "media",
+      "url": "assets/source/",
+      "version": "2026-11-22",
+      "license": "Supplied by the owner. All rights reserved by the owner.",
+      "usage": "The real-world reveal, the RoccoVision analysis layer and the hero portraits.",
+      "attributionRequired": false,
+      "notes": "Not redistributable without the owner's permission. The footage is the only depiction of Rocco used anywhere in the project; no AI-generated dog stands in for him at any point."
+    },
+    {
+      "id": "esbuild",
+      "name": "esbuild",
+      "category": "tooling",
+      "url": "https://github.com/evanw/esbuild",
+      "version": "0.24.2",
+      "license": "MIT",
+      "usage": "Bundles the shared TypeScript packages so the Node pipelines consume the same timeline as the website.",
+      "attributionRequired": false
+    },
+    {
+      "id": "anton",
+      "name": "Anton",
+      "category": "tooling",
+      "url": "https://github.com/googlefonts/anton",
+      "version": "next/font self-hosted",
+      "license": "SIL OFL 1.1",
+      "usage": "Poster display face. Set large and tight, it carries the hierarchy the old build was getting from gradients and glows.",
+      "attributionRequired": false
+    },
+    {
+      "id": "barlow",
+      "name": "Barlow / Barlow Condensed",
+      "category": "tooling",
+      "url": "https://github.com/jpt/barlow",
+      "version": "next/font self-hosted",
+      "license": "SIL OFL 1.1",
+      "usage": "Body copy, plus condensed labels and telemetry with tabular figures.",
+      "attributionRequired": false
+    },
+    {
+      "id": "google-cloud-tts",
+      "name": "Google Cloud Text-to-Speech",
+      "category": "audio",
+      "url": "https://cloud.google.com/text-to-speech",
+      "version": "v1 API, en-GB-Neural2-B (speakingRate 0.96, pitch -1.0)",
+      "license": "Google Cloud Platform terms — a commercial agreement, NOT an open licence.",
+      "usage": "Narration voiceover as shipped. Generated 2026-11-24 by pipelines/narration/google-tts.mjs; exact parameters recorded in assets/audio/voice-provenance.json.",
+      "attributionRequired": false,
+      "notes": "This is the only component of the project not under an open licence, and the only metered API call in the build. Roughly 1,200 characters per run, inside Google’s free monthly tier for Neural2 voices, but metered nonetheless. Authentication is through gcloud Application Default Credentials, so no API key exists anywhere in the repository or the client bundle. User credentials additionally require a quota project, sent as an x-goog-user-project header - without it the API refuses the call. Earlier revisions of this entry recorded it as implemented but unused, because credential reads were blocked in the build sandbox; that is no longer the case. Output usage is governed by the GCP terms, which should be re-checked before commercial distribution."
+    }
+  ]
+}

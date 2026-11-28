@@ -1,0 +1,35 @@
+# Normalise line endings.
+#
+# This repository is developed on Windows and built in CI on Ubuntu. Without
+# this file git stores whatever the working copy happens to contain, so the
+# same file arrives as CRLF from one machine and LF from another and the next
+# contributor's first pull request is a whole-repository diff with no content
+# change in it. `text=auto eol=lf` normalises to LF in the object database
+# while letting Windows check out whatever it likes.
+* text=auto eol=lf
+
+# Shell scripts must keep LF even on a Windows checkout: a CRLF shebang line
+# makes the kernel look for an interpreter named "sh\r", which does not exist.
+*.sh text eol=lf
+
+# Binary, so git never tries to "fix" the line endings inside them.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.mp4 binary
+*.mov binary
+*.wav binary
+*.m4a binary
+*.webm binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.pdf binary
+
+# Generated. Collapsed in pull request diffs and excluded from language stats,
+# so the repository is not reported as mostly YAML.
+pnpm-lock.yaml linguist-generated=true -diff
+packages/timeline/narration-timing.ts linguist-generated=true

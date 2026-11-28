@@ -1,0 +1,41 @@
+{
+  "provider": "Google Cloud Text-to-Speech",
+  "voice": "en-GB-Neural2-B",
+  "languageCode": "en-GB",
+  "speakingRate": 0.96,
+  "pitch": -1,
+  "generatedAt": "2026-11-24T13:49:41.612Z",
+  "lines": [
+    {
+      "id": "universe",
+      "seconds": 3.849625,
+      "delayMs": 420
+    },
+    {
+      "id": "badalona",
+      "seconds": 4.077125,
+      "delayMs": 7420
+    },
+    {
+      "id": "neighbourhood",
+      "seconds": 3.462875,
+      "delayMs": 15420
+    },
+    {
+      "id": "rocco",
+      "seconds": 6.724667,
+      "delayMs": 22420
+    },
+    {
+      "id": "roccovision",
+      "seconds": 6.174167,
+      "delayMs": 35420
+    },
+    {
+      "id": "reveal",
+      "seconds": 2.957917,
+      "delayMs": 48420
+    }
+  ],
+  "note": "Audio generated from the shared timeline narration. Google Cloud TTS output may be used in production under the Google Cloud Platform terms; re-check those terms before commercial distribution."
+}

@@ -1,0 +1,60 @@
+node_modules/
+.next/
+out/
+dist/
+.turbo/
+*.log
+.env
+.env.local
+.DS_Store
+coverage/
+test-results/
+playwright-report/
+# assets/generated/ is NOT ignored wholesale. The 11 stills in it are cited
+# one-for-one as `evidenceFrame` by packages/vision/observations.ts, and a
+# vision-credits test asserts every observation points at a frame that really
+# exists - the project's check that its AI claims are grounded in something
+# rather than asserted. 1.3 MB is a cheap price for that check working on a
+# clone. Anything else that lands here stays ignored.
+assets/generated/*
+!assets/generated/frame-*.jpg
+output/video/*.mp4
+output/video/*.wav
+output/frames/
+models/
+*.onnx
+
+# The originals as dropped in by the owner. The canonical copies live in
+# assets/source/ with documented names; these are duplicates.
+WhatsApp*.mp4
+WhatsApp*.jpeg
+
+# Generated audio. ~20 MB of WAVs, all reproducible, so they stay out of git.
+# Rebuild (the shipped path, needs gcloud auth - see docs/LICENSING.md):
+#   pnpm pipeline:voice && pnpm pipeline:mix
+# Or with no account at all, using the local Windows SAPI voice:
+#   pnpm pipeline:voice:local && pnpm pipeline:mix
+#
+# voice-provenance.json is NOT ignored: it records which voice actually
+# shipped, which is the one thing here that cannot be regenerated after the
+# fact. tests/unit/audio.test.ts asserts the WAVs exist, so a fresh clone must
+# run one of the above before `pnpm test` will pass.
+assets/audio/*.wav
+assets/audio/*.txt
+
+# Scratch stills from scripts/shoot.mjs
+output/reports/shots/
+output/reports/*.png
+output/frames/
+output/reports/visual/
+output/video/*-preview.mp4
+
+# ---- public mirror -------------------------------------------------
+# Footage is not redistributable. If you add your own, it stays yours:
+# these paths are ignored so a stray `git add -A` cannot publish it.
+assets/source/
+assets/generated/
+apps/web/public/media/rocco-*
+apps/web/public/posters/rocco-*
+apps/web/public/media/roccovision-mix.*
+output/
