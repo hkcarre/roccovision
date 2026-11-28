@@ -18,7 +18,7 @@ jobs:
     name: Lint, typecheck, test, build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # No `version:` here on purpose. action-setup@v4 hard-errors when the
       # version is given both as an input and as `packageManager` in
@@ -96,7 +96,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: test
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # No `version:` here on purpose. action-setup@v4 hard-errors when the
       # version is given both as an input and as `packageManager` in
       # package.json, and package.json is the better single source: the same
