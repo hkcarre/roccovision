@@ -52,6 +52,7 @@ jobs:
       # so one workflow is correct for both. A second workflow would drift.
       - name: Ensure media exists
         run: |
+          node scripts/sync-assets.mjs
           node pipelines/placeholder/make-placeholder.mjs
           node pipelines/inspect/inspect.mjs
           if [ ! -f apps/web/public/media/roccovision-mix.m4a ]; then
@@ -128,6 +129,7 @@ jobs:
       # so one workflow is correct for both. A second workflow would drift.
       - name: Ensure media exists
         run: |
+          node scripts/sync-assets.mjs
           node pipelines/placeholder/make-placeholder.mjs
           node pipelines/inspect/inspect.mjs
           if [ ! -f apps/web/public/media/roccovision-mix.m4a ]; then

@@ -73,6 +73,11 @@ try {
     await sh('node', ['pipelines/placeholder/make-placeholder.mjs']);
   }
 
+  /* Imagery lives once, in assets/imagery, and is copied into the web app's
+   * public directory where the bundler can serve it. Must run before
+   * verify-assets, which checks the destination. */
+  await sh('node', ['scripts/sync-assets.mjs']);
+
   stage(2, 'Verify assets and tools');
   await sh('node', ['scripts/verify-assets.mjs']);
 

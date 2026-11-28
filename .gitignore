@@ -49,6 +49,12 @@ output/frames/
 output/reports/visual/
 output/video/*-preview.mp4
 
+# Copied from assets/imagery by scripts/sync-assets.mjs before dev and build.
+# Committing these as well meant the repository carried two byte-identical
+# copies of every NASA texture - half its total size - which could silently
+# diverge. assets/imagery is the only copy in git.
+apps/web/public/imagery/
+
 # ---- public mirror -------------------------------------------------
 # Footage is not redistributable. If you add your own, it stays yours:
 # these paths are ignored so a stray `git add -A` cannot publish it.

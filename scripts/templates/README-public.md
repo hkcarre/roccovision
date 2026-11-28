@@ -17,6 +17,17 @@ satellite imagery, no licensed music.
 
 **[Live demo →](https://out-xi-nine.vercel.app)**
 
+![Orbit](docs/media/01-orbit.jpg)
+
+| | |
+|---|---|
+| ![Descent](docs/media/02-descent.jpg) | ![Neighbourhood](docs/media/03-neighbourhood.jpg) |
+| **18,000 km.** Real WGS84 coordinates, logarithmic altitude. | **1.1 km.** OpenStreetMap buildings, extruded and night-graded. |
+
+Three frames from the opening 22 seconds, captured from the running site by
+`pipelines/render/capture.mjs` — the same code path that renders the film.
+The subject himself is not in this repository; see below.
+
 ---
 
 ## What this repository is for

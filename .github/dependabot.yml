@@ -1,20 +1,46 @@
 version: 2
 updates:
-  # Grouped, because this is a side project and twenty separate pull requests
-  # for patch bumps is how a repository ends up with notifications turned off.
+  # Monthly, grouped, and no major versions.
+  #
+  # The first run on the public mirror opened five pull requests in four
+  # minutes, three of them majors: Next 15 to 16, MapLibre 5 to 6, and
+  # setup-node 4 to 7. Every one of those needs a migration read and a real
+  # test pass, and none of them can land unreviewed.
+  #
+  # Nobody is on call for this repository. The failure mode that matters is
+  # not "a dependency is four months old" - it is a public repository sitting
+  # at a dozen stale pull requests, which reads as abandoned and is a worse
+  # signal to a visitor than an old lockfile.
+  #
+  # So: security updates always arrive regardless of this config, which is
+  # the part that actually protects anyone. Routine minor and patch bumps
+  # arrive monthly as two pull requests. Majors are deliberately excluded and
+  # are done by hand, when someone has time to read the changelog.
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: monthly
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 3
     groups:
       dev-dependencies:
         dependency-type: development
-      production-minor-patch:
+        update-types: [minor, patch]
+      production:
         dependency-type: production
         update-types: [minor, patch]
+    ignore:
+      - dependency-name: '*'
+        update-types: [version-update:semver-major]
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+    open-pull-requests-limit: 2
+    groups:
+      actions:
+        patterns: ['*']
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: '*'
+        update-types: [version-update:semver-major]

@@ -22,6 +22,7 @@
     "pipeline:render": "node pipelines/render/capture.mjs && node pipelines/render/encode.mjs",
     "pipeline:validate": "node pipelines/validate/validate.mjs output/video/roccovision-vertical.mp4 && node pipelines/validate/validate.mjs output/video/roccovision-horizontal.mp4",
     "verify:assets": "node scripts/verify-assets.mjs",
+    "assets:sync": "node scripts/sync-assets.mjs",
     "placeholder": "node pipelines/placeholder/make-placeholder.mjs",
     "demo": "node scripts/demo.mjs",
     "mirror": "node scripts/public-mirror.mjs",
